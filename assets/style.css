@@ -1100,3 +1100,12 @@ body[data-page="home"] .hero,.phead{background:none}
 .cl-v{font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.02em}
 .cl:hover .cl-v{transform:none;color:var(--ink)}
 @media(max-width:640px){.reel-t .r{gap:8px}.reel-t .r .btn{padding:9px 13px;font-size:13.5px}}
+
+/* hero "live" link and matching card header: no orange dots */
+.hl-dot,.m-live{display:none}
+.hl-t b{color:var(--dim);font-weight:500;font-size:12.5px;gap:0}
+.hero-live{border-radius:12px;padding:8px 16px 8px 8px;background:var(--bg2)}
+.hero-live:hover{border-color:var(--line2);background:var(--card)}
+.hero-live .arr{color:var(--dim)}
+.hl-th img+img{transform:none}
+.match{border-radius:var(--r)}
