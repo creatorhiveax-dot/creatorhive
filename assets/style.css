@@ -996,3 +996,8 @@ body[data-page="contact"] .path h2{font-size:clamp(30px,3.6vw,48px);letter-spaci
 .reels>.reel:first-child:nth-last-child(odd){grid-column:1/-1}
 @media(min-width:1101px){.reels>.reel:first-child:nth-last-child(odd){grid-template-columns:minmax(180px,220px) minmax(0,640px)}}
 body[data-page="home"] .kicker{letter-spacing:.01em}
+
+/* video testimonial transcript */
+.transcript{margin:4px 0 18px}
+.transcript summary{cursor:pointer;color:var(--o2);font-size:14.5px;font-weight:600}
+.transcript p{font-size:15px;color:var(--dim);margin-top:10px;line-height:1.6}
