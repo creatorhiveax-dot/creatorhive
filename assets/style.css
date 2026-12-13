@@ -1097,3 +1097,6 @@ body[data-page="home"] .hero,.phead{background:none}
 }
 .art h2{font-weight:700;letter-spacing:-.02em}
 .inshort{background:var(--card)}
+.cl-v{font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.02em}
+.cl:hover .cl-v{transform:none;color:var(--ink)}
+@media(max-width:640px){.reel-t .r{gap:8px}.reel-t .r .btn{padding:9px 13px;font-size:13.5px}}
