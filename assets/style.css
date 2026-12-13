@@ -1001,3 +1001,99 @@ body[data-page="home"] .kicker{letter-spacing:.01em}
 .transcript{margin:4px 0 18px}
 .transcript summary{cursor:pointer;color:var(--o2);font-size:14.5px;font-weight:600}
 .transcript p{font-size:15px;color:var(--dim);margin-top:10px;line-height:1.6}
+
+/* =========================================================
+   Polish layer: calmer type scale, crisper shapes, fewer
+   decorative accents. Loaded last on purpose.
+   ========================================================= */
+:root{--r:14px}
+body::before{display:none}
+
+/* glows and blobs off */
+.hero::before,.phead::before,.graf,.hero .graf,.phead .graf,.cta::before,
+body[data-page="home"] .hero::before,body[data-page="home"] .hero .graf{display:none!important}
+
+/* type scale */
+h1,h2,h3{letter-spacing:-.025em}
+body[data-page="home"] .hero .h-xl{font-size:clamp(42px,6.4vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.phead .h-lg{font-size:clamp(34px,4.8vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.sec .h-lg,body[data-page="home"] .sec .h-lg{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-bottom:14px}
+.sec .h-md,.cta .h-md{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.sec .h-lg + .lede,.sec .h-lg + p{margin-top:0}
+.sec .h-lg + .reels,.sec .h-lg + .tw,.sec .h-lg + .reel{margin-top:28px}
+.tile h3,.gcard h3,.card h3,.svc-row h3,.row h3,.cc h3{letter-spacing:-.015em;font-weight:700}
+.tile h3,.svc-row h3{font-size:clamp(20px,1.9vw,24px)}
+.reel-t h3{font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.02em}
+
+/* buttons: squarer, no lift */
+.btn{border-radius:10px;letter-spacing:0;font-weight:600}
+.btn-sm{border-radius:8px}
+.btn-o:hover,.btn-l:hover{transform:none;box-shadow:none}
+.btn-l{background:transparent}
+.btn-l:hover{background:rgba(255,255,255,.04);border-color:var(--faint);color:var(--ink)}
+.links a{border-radius:8px}
+.burger{border-radius:10px}
+
+/* decorative dots off; labels stay plain */
+.gtag::before,.cc .tag::before{display:none}
+.hero-trust li::before{background:var(--faint);width:4px;height:4px}
+.tk-dot{box-shadow:none;width:6px;height:6px}
+.sp li::before,.ph-card li::before{background:var(--faint)}
+
+/* avatars: neutral */
+.cc-av{border:1px solid var(--line2)}
+.cc-av.ini{background:var(--card2);color:var(--dim);border:1px solid var(--line2);font-weight:600}
+.lc-ic.lc-ini{color:var(--dim)}
+
+/* brand logos: tidy equal-width grid instead of wrapping capsules */
+.trust-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;width:100%}
+.lchip{border-radius:10px;font-weight:600;font-size:15px;background:var(--bg)}
+.lchip:hover{background:var(--card);border-color:var(--line2)}
+@media(max-width:640px){.trust-row{grid-template-columns:1fr 1fr;gap:8px}.lchip{font-size:13.5px;min-width:0}.lchip span:last-child,.lchip>:not(.lc-ic){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* testimonials: quieter quote mark */
+.tq .mk,body[data-page="home"] .tq .mk{font-size:40px;color:var(--faint);margin-bottom:6px}
+body[data-page="home"] .tq p{font-size:clamp(17px,1.5vw,19px);line-height:1.6}
+
+/* cards: one radius */
+.card,.reel,.tile,.gcard,.ph-card,.cta,.match,.est,.tq,.path,form.fm,.inshort,.toc{border-radius:var(--r)}
+.reel-v{border-radius:10px}
+
+/* CTA block: calmer */
+.cta{background:var(--bg2)}
+.cta .h-md{font-size:clamp(26px,3vw,38px)}
+
+/* footer: services in two columns */
+@media(min-width:901px){
+  .fgrid>div:nth-child(3){columns:2;column-gap:28px}
+  .fgrid>div:nth-child(3) h4{column-span:all}
+  .fgrid{grid-template-columns:1.2fr .8fr 1.7fr .9fr 1.4fr}
+}
+.fgrid a:hover{transform:none;color:var(--ink)}
+
+/* motion: shorter, smaller */
+.rv{transition-duration:.5s!important}
+.brand:hover img{transform:none}
+body[data-page="home"] .hero,.phead{background:none}
+.tq::before{display:none}
+:root{--r:10px}
+@media(min-width:901px){
+  .fgrid{grid-template-columns:1.1fr .7fr 2.1fr .8fr 1.5fr;gap:32px}
+  .fgrid>div:nth-child(3) a{white-space:nowrap}
+}
+
+/* articles: TOC as a quiet sticky sidebar on wide screens */
+.toc a,.art .toc li a{color:var(--dim);border-bottom:0;text-decoration:none}
+.toc a:hover,.art .toc li a:hover{color:var(--ink)}
+.toc{background:transparent}
+.toc ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:10px;padding:6px 0;font-size:14.5px;line-height:1.45}
+.toc li::before{content:counter(t,decimal-leading-zero);color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px;flex:none}
+.art p a,.art li a{text-decoration:none;border-bottom:1px solid rgba(255,145,66,.3)}
+@media(min-width:1140px){
+  .art{max-width:none;display:grid;grid-template-columns:minmax(0,760px) 250px;column-gap:72px;justify-content:space-between}
+  .art>*{grid-column:1}
+  .art>.toc{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:96px;border:0;border-left:1px solid var(--line);border-radius:0;padding:4px 0 4px 22px;margin:0}
+}
+.art h2{font-weight:700;letter-spacing:-.02em}
+.inshort{background:var(--card)}
