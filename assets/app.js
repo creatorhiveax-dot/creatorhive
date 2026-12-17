@@ -58,6 +58,7 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (form._hp && form._hp.value) return;
+      if (form._busy) return;
       const btn = form.querySelector('button[type=submit]'), msg = form.querySelector('.fmsg');
       /* validate: form is novalidate, so check fields ourselves */
       msg.classList.remove('err');
@@ -80,18 +81,27 @@
         return;
       }
       const label = btn.innerHTML;
-      btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+      form._busy = true; btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
       try {
         const p = new URLSearchParams();
         p.set('form_type', form.dataset.type);
-        new FormData(form).forEach((v, k) => { if (k !== '_hp') p.set(k, v); });
+        new FormData(form).forEach((v, k) => {
+          if (k === '_hp') return;
+          v = String(v).trim();
+          /* phone as plain digits: a leading "+" makes Google Sheets read it as a formula (#ERROR!) */
+          if (k === 'phone') v = v.replace(/\D/g, '');
+          /* never let a value start like a spreadsheet formula */
+          else if (/^[=+\-@]/.test(v)) v = "'" + v;
+          p.set(k, v);
+        });
         await fetch(SHEET_URL + '?' + p.toString(), { method: 'GET', mode: 'no-cors' });
         msg.textContent = form.dataset.ok;
         form.reset(); btn.textContent = 'Sent ✓';
+        setTimeout(() => { form._busy = false; btn.disabled = false; btn.innerHTML = label; }, 4000);
       } catch (err) {
         msg.classList.add('err');
         msg.innerHTML = 'Something went wrong. <a href="https://wa.me/917065555395" target="_blank" rel="noopener">WhatsApp us</a> or email marketing@creatorchahiye.com';
-        btn.disabled = false; btn.innerHTML = label;
+        form._busy = false; btn.disabled = false; btn.innerHTML = label;
       }
     });
   });
