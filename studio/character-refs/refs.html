@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Character references</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}
+html,body{margin:0}
+#s{position:relative;width:768px;height:1024px;overflow:hidden;font-family:Outfit,sans-serif}
+.abs{position:absolute}
+</style></head><body><div id="s"></div>
+<script src="chars.js"></script>
+<script>
+const S=document.getElementById('s');
+const BG='linear-gradient(180deg,#F4EEE7 0%,#E6DCD0 100%)';
+const put=(svg,x,fy,sc,cx=260)=>`<div class="abs" style="left:${x-cx*sc}px;top:${fy-880*sc}px;width:${520*sc}px">${svg}</div>`;
+const head=(svg,x,y,sc,cx=260,cy=250)=>`<div class="abs" style="left:${x-130*sc}px;top:${y-150*sc}px;width:${260*sc}px;height:${300*sc}px;overflow:hidden;border-radius:${30*sc}px;background:#FBF7F2;box-shadow:0 8px 20px rgba(0,0,0,.08)"><div class="abs" style="left:${-(cx-130)*sc}px;top:${-(cy-150)*sc}px;width:${520*sc}px">${svg}</div></div>`;
+const KAB={hair:'fade',ring:0};
+const CHARS={
+ kabir:{name:'KABIR',role:'the creator',sw:['#FF7A1A','#F3EADF','#BC7B50','#3A3A30','#141110'],
+   main:()=>CR({...KAB,arms:'creator',gimbal:1,mouth:'smile'}),
+   alt:[()=>CR({...KAB,arms:'idle',mouth:'grin'}),()=>CR({...KAB,arms:'read',mouth:'o',brow:'up'})],
+   faces:[()=>CR({...KAB,mouth:'smile'}),()=>CR({...KAB,mouth:'o',brow:'up'}),()=>CR({...KAB,mouth:'grin',lid:.45})]},
+ tara:{name:'TARA',role:'the brand',sw:['#141110','#FF6A00','#D9A441','#DCA57E','#FAF7F2'],
+   main:()=>FD({arms:'founder',mouth:'smirk'}),
+   alt:[()=>FD({arms:'idle',mouth:'smile'}),()=>FD({arms:'read',mouth:'flat',brow:'skep'})],
+   faces:[()=>FD({mouth:'smirk'}),()=>FD({mouth:'flat',brow:'skep',lid:.35}),()=>FD({mouth:'grin'})]},
+ monk:{name:'DRIP MONK',role:'the guide',mk:1,sw:['#C8743A','#FBE6CF','#FF6A00','#1C1916','#FAF7F2'],
+   main:()=>monk2({mouth:'smirk'}),
+   alt:[()=>monk2({mouth:'grin',ra:PUSH_R,point:1}),()=>monk2({mouth:'grin',ra:SHADE_R,shades:1,tilt:-4})],
+   faces:[()=>monk2({mouth:'smirk'}),()=>monk2({mouth:'grin'}),()=>monk2({mouth:'smirk',tilt:-6})]},
+ herd:{name:'THE HERD',role:'identical fake followers',sw:['#F2A7C0','#141110','#E0B48E','#FAF7F2','#8A7F76'],
+   one:()=>human({outfit:'hoodie',hoodie:['#F6BCD0','#D98AA6'],string:'#FAF7F2',skin:['#E0B48E','#B9845C'],hair:'quiff',pants:'#3A3430',shades:1,arms:'custom',la:[[150,404],[128,520],[146,620]],ra:[[372,404],[446,380],[470,300]],rprop:'phone',phoneGlow:1,mouth:'grin'})}
+};
+function clean(k){const c=CHARS[k];HU=0;
+  if(k==='herd'){let h='';
+    const rows=[[560,.30,[150,300,450,600]],[740,.36,[120,290,470,650]],[960,.44,[160,384,608]]];
+    rows.forEach(([fy,sc,xs])=>xs.forEach(x=>{h+=put(c.one(),x,fy,sc)}));
+    S.innerHTML=`<div class="abs" style="inset:0;background:${BG}"></div>`+h;return}
+  S.innerHTML=`<div class="abs" style="inset:0;background:${BG}"></div>`+put(c.main(),384,c.mk?985:990,1.0,c.mk?250:260)}
+function sheet(k){const c=CHARS[k];HU=0;
+  let h=`<div class="abs" style="inset:0;background:${BG}"></div><div class="abs" style="left:40px;top:34px;font-weight:800;font-size:46px;letter-spacing:-.03em;color:#141110">${c.name}</div><div class="abs" style="left:42px;top:92px;font-weight:600;font-size:22px;color:#8A7F76">${c.role} · CreatorChahiye character reference</div><div class="abs" style="right:40px;top:44px;display:flex;gap:10px">${c.sw.map(x=>`<div style="width:44px;height:44px;border-radius:12px;background:${x};box-shadow:0 0 0 2px rgba(0,0,0,.08)"></div>`).join('')}</div>`;
+  if(k==='herd'){[[200,700,.55],[384,700,.55],[568,700,.55]].forEach(([x,fy,sc])=>{h+=put(c.one(),x,fy,sc)});
+    h+=`<div class="abs" style="left:40px;top:760px;right:40px;font-weight:600;font-size:24px;line-height:1.4;color:#5A4D45">Thousands of these, all identical: same face, same sunglasses, same selfie pose. Glossy, hollow and plastic, like inflatable mannequins.</div>`;
+  } else {
+    const cx=c.mk?250:260;
+    h+=put(c.main(),230,770,.66,cx)+put(c.alt[0](),510,560,.36,cx)+put(c.alt[1](),670,560,.36,cx);
+    h+=`<div class="abs" style="left:430px;top:574px;width:330px;text-align:center;font-weight:600;font-size:18px;color:#8A7F76">poses</div>`;
+    c.faces.forEach((f,i)=>{h+=head(f(),150+i*234,880,.42,c.mk?255:260,250)});
+    h+=`<div class="abs" style="left:40px;top:976px;font-weight:600;font-size:18px;color:#8A7F76">expressions</div>`;
+  }
+  S.innerHTML=h}
+window.clean=clean;window.sheet=sheet;
+</script></body></html>
