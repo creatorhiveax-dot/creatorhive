@@ -1,0 +1,6 @@
+input/
+frames/
+end/
+*.mp4
+sound.wav
+__pycache__/

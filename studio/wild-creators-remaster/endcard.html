@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wild Creators end card</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Baloo 2';src:url(fonts/baloo2-deva.woff2) format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:'Baloo 2';src:url(fonts/baloo2-latin.woff2) format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0000-00FF}
+html,body{margin:0;background:#0A0605}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif}
+.abs{position:absolute}
+</style></head><body><div id="s"></div>
+<script>
+/* render(t): end card at time t (s) after it starts. Calm logo fade (0.96 -> 1), no flashes. */
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), P=(t,a,b)=>C((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3), es=x=>(1-Math.cos(Math.PI*C(x)))/2;
+const eb=x=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const S=document.getElementById('s');
+function render(t){
+  const k=P(t,0,.7), card=eb(k), fl=Math.sin(t*1.6)*6, lk=P(t,.55,1.35), u=eo(P(t,.95,1.5)), c=eo(P(t,1.25,1.8)), cs=1+.04*Math.sin(P(t,1.25,1.8)*Math.PI);
+  S.innerHTML=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 34%,#5A2E14 0%,#2A140A 45%,#0A0605 100%)"></div>
+   <div class="abs" style="left:240px;top:${180+fl}px;width:600px;height:1000px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,138,42,${(.28*k).toFixed(3)}) 0%,rgba(255,138,42,0) 65%)"></div>
+   <div class="abs" style="left:280px;top:${236+fl+(1-k)*40}px;width:520px;height:912px;border-radius:44px;overflow:hidden;border:8px solid #FF6A00;box-shadow:0 40px 90px rgba(0,0,0,.6);
+     opacity:${eo(P(k,0,.4)).toFixed(3)};transform:scale(${(.9+.1*card).toFixed(4)}) rotate(${(-2+2*eo(k)).toFixed(2)}deg)">
+     <img src="monk_card.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+   <div class="abs" style="left:0;width:1080px;top:1222px;text-align:center;white-space:nowrap;line-height:1;opacity:${es(lk).toFixed(3)};transform:scale(${(.96+.04*eo(lk)).toFixed(4)})">
+     <span style="font-weight:800;font-size:104px;letter-spacing:-.04em;color:#FAF7F2">Creator</span><span style="font-family:'Baloo 2';font-weight:800;font-size:112px;color:#FF6A00;position:relative;top:5px;margin-left:18px">चाहिए?</span></div>
+   <div class="abs" style="left:0;width:1080px;top:1352px;text-align:center;font-weight:400;font-size:38px;letter-spacing:.02em;color:#C9BEB4;opacity:${u.toFixed(3)}">creatorchahiye.com</div>
+   <div class="abs" style="left:540px;top:${1424+(1-c)*18}px;opacity:${c.toFixed(3)};transform:translateX(-50%) scale(${cs.toFixed(4)})"><div style="white-space:nowrap;background:#FF6A00;color:#0A0908;border-radius:999px;padding:20px 50px 24px;font-weight:800;font-size:44px;letter-spacing:-.02em;box-shadow:0 16px 40px rgba(255,106,0,.25)">DM 'CREATOR' to start</div></div>`}
+window.render=render; render(0);
+</script></body></html>
