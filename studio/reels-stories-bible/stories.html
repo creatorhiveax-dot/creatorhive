@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Story graphics</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latinext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F,U+20B9}
+:root{--ink:#0A0908;--brown:#3A1E0E;--or:#FF6A00;--or2:#FF9142;--cream:#FAF7F2;--mute:#BFAF9F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Outfit,sans-serif;color:var(--cream)}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(1200px 900px at 80% 8%,#4a2410 0%,rgba(58,30,14,.55) 35%,rgba(10,9,8,0) 70%),
+             radial-gradient(900px 800px at 0% 100%,#2a160b 0%,rgba(10,9,8,0) 60%),var(--ink)}
+.f.sq{height:1350px}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pad{position:absolute;left:84px;right:84px;top:250px;bottom:300px;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--or2);
+  border:2px solid rgba(255,145,66,.45);border-radius:999px;padding:12px 26px}
+.tag i{width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 18px var(--or)}
+h1{font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-.035em}
+h1 em,h2 em,.o{font-style:normal;color:var(--or)}
+h2{font-weight:800;font-size:64px;line-height:1.08;letter-spacing:-.025em}
+.sub{font-size:40px;line-height:1.3;color:var(--mute);font-weight:500}
+.foot{position:absolute;left:84px;right:84px;bottom:130px;display:flex;align-items:center;gap:22px;font-weight:700;font-size:34px;color:var(--cream)}
+.foot img{width:76px;height:76px;border-radius:18px}
+.foot span{opacity:.85}
+.chip{background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.chip img{width:100%;height:100%;object-fit:contain}
+.chip.wide{border-radius:28px;padding:0 30px}
+.chip.wide img{object-fit:contain}
+.chip.txt{border-radius:28px;color:#0B3D91;font-weight:800;letter-spacing:-.02em}
+.stats{display:flex;gap:22px}
+.stat{flex:1;border-radius:30px;background:rgba(250,247,242,.06);border:2px solid rgba(250,247,242,.1);padding:30px 26px}
+.stat b{display:block;font-size:92px;font-weight:800;color:var(--or);line-height:1;letter-spacing:-.03em}
+.stat span{font-size:32px;color:var(--mute);font-weight:600}
+.thumbs{display:flex;gap:16px}
+.thumbs div{flex:1;aspect-ratio:9/16;border-radius:22px;background-size:cover;background-position:center;border:3px solid rgba(255,145,66,.5)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;justify-items:center}
+.cell{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cell .chip{width:230px;height:230px}
+.cell p{font-size:30px;font-weight:700;color:var(--cream);text-align:center}
+.reel{position:relative;border-radius:44px;overflow:hidden;border:4px solid rgba(255,145,66,.55);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.reel img{display:block;width:100%;height:100%;object-fit:cover}
+.live{position:absolute;top:28px;left:28px;background:var(--or);color:#160A03;font-weight:800;font-size:30px;letter-spacing:.1em;padding:10px 22px;border-radius:999px}
+.play{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(10,9,8,.55);backdrop-filter:blur(6px);border:3px solid rgba(255,255,255,.7)}
+.play:after{content:"";position:absolute;left:58px;top:44px;border-left:52px solid #fff;border-top:31px solid transparent;border-bottom:31px solid transparent}
+.who{display:flex;align-items:center;gap:26px}
+.who .chip{width:130px;height:130px;flex:none}
+.who b{font-size:52px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.who span{font-size:32px;color:var(--mute);font-weight:600}
+.sticker{border:4px dashed rgba(255,145,66,.75);border-radius:30px;height:150px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:var(--or2);background:rgba(255,106,0,.06)}
+.quote{font-size:50px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
+.qm{font-size:220px;line-height:.6;color:var(--or);font-weight:800;height:110px}
+.pills{display:flex;flex-wrap:wrap;gap:16px}
+.pills span{font-size:30px;font-weight:700;padding:14px 26px;border-radius:999px;background:rgba(250,247,242,.08);border:2px solid rgba(250,247,242,.14)}
+.ticks{display:flex;flex-direction:column;gap:22px}
+.ticks div{font-size:42px;font-weight:700;display:flex;gap:22px;align-items:center}
+.ticks div:before{content:"";width:46px;height:46px;flex:none;border-radius:50%;background:var(--or) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23160A03' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/30px no-repeat}
+.steps{display:flex;flex-direction:column;gap:26px}
+.step{display:flex;gap:30px;align-items:flex-start;padding:30px 32px;border-radius:30px;background:rgba(250,247,242,.055);border:2px solid rgba(250,247,242,.1)}
+.step b{flex:none;width:84px;height:84px;border-radius:50%;background:var(--or);color:#160A03;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:46px;font-weight:800;letter-spacing:-.02em}
+.step p{font-size:32px;color:var(--mute);font-weight:500;margin-top:6px;line-height:1.3}
+.hl{display:flex;align-items:center;justify-content:center}
+.hl .ring{width:760px;height:760px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a2a,var(--or) 55%,#d94f00);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(255,106,0,.18),0 40px 120px rgba(255,106,0,.35)}
+.hl svg{width:380px;height:380px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const A='assets/', L=A+'logos/', S=A+'stills/';
+const FOOT=`<div class="foot"><img src="${A}icon-512.png"><span>creatorchahiye.com</span></div><div class="grain"></div>`;
+const chip=(f,sz,extra='')=>`<div class="chip ${extra}" style="width:${sz}px;height:${sz}px"><img src="${L}${f}"></div>`;
+const BRANDS=[['thub.png','T-Hub'],['hirelayer.png','HireLayer'],['qwipo.png','Qwipo'],['swipe.png','Swipe'],[null,'TurboHire'],['mitube.png','MI TUBE'],['marg.png','Marg'],['persaura.png','Persaura'],['eatpur.png','EatPur Naturals'],['dnome.png','D-NOME']];
+function brandCell(b,sz){
+  if(!b[0]) return `<div class="cell"><div class="chip txt" style="width:${sz}px;height:${sz}px;border-radius:50%;font-size:${sz*.17}px">TurboHire</div><p>${b[1]}</p></div>`;
+  if(b[0]==='marg.png') return `<div class="cell"><div class="chip" style="width:${sz}px;height:${sz}px;background:#0E1F17;padding:${sz*.12}px"><img src="${L}marg.png"></div><p>${b[1]}</p></div>`;
+  if(b[0]==='thub.png') return `<div class="cell"><div class="chip" style="width:${sz}px;height:${sz}px;padding:${sz*.16}px"><img src="${L}thub.png"></div><p>${b[1]}</p></div>`;
+  return `<div class="cell"><div class="chip" style="width:${sz}px;height:${sz}px"><img src="${L}${b[0]}"></div><p>${b[1]}</p></div>`;
+}
+const REELS={
+ hirelayer:['hirelayer-reel.jpg','hirelayer.png','HireLayer','Vivek Jaglan','@viveksreal','Apply the moment a job is posted.'],
+ qwipo:['qwipo-thub-suchitra.jpg','qwipo.png','Qwipo','Suchitra Kodlekere','@suchitrakodlekere','Grocery buying, simpler for kirana owners.'],
+ swipe:['swipe-suchitra.jpg','swipe.png','Swipe','Suchitra Kodlekere','@suchitrakodlekere','GST billing without the headache.'],
+ turbohire:['turbohire-reel.jpg',null,'TurboHire','Vivek Jaglan','@viveksreal','How big companies hire thousands of people.'],
+};
+const ICON={
+ rocket:`<path d="M60 14c18 10 28 30 26 52l-10 10H44L34 66c-2-22 8-42 26-52z" fill="#160A03"/><circle cx="60" cy="46" r="9" fill="#FF6A00"/><path d="M34 66L20 80l16 4M86 66l14 14-16 4M50 86l10 22 10-22" fill="#160A03"/>`,
+ brief:`<rect x="16" y="38" width="88" height="62" rx="10" fill="#160A03"/><path d="M44 38v-8a8 8 0 018-8h16a8 8 0 018 8v8" fill="none" stroke="#160A03" stroke-width="9"/><rect x="16" y="60" width="88" height="7" fill="#FF6A00"/><rect x="52" y="56" width="16" height="15" rx="3" fill="#160A03"/>`,
+ star:`<path d="M60 12l14 30 33 4-24 22 6 33-29-16-29 16 6-33-24-22 33-4z" fill="#160A03"/>`,
+ creator:`<circle cx="60" cy="40" r="20" fill="#160A03"/><path d="M22 104c2-24 18-36 38-36s36 12 38 36z" fill="#160A03"/><circle cx="92" cy="30" r="12" fill="#160A03"/><circle cx="92" cy="30" r="5" fill="#FF6A00"/>`,
+ process:`<rect x="18" y="18" width="84" height="84" rx="14" fill="#160A03"/><path d="M34 42l8 8 14-14M34 72l8 8 14-14" fill="none" stroke="#FF6A00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="40" width="26" height="7" rx="3" fill="#FF6A00"/><rect x="64" y="70" width="26" height="7" rx="3" fill="#FF6A00"/>`,
+ series:`<rect x="14" y="26" width="92" height="68" rx="14" fill="#160A03"/><path d="M50 44l26 16-26 16z" fill="#FF6A00"/><path d="M30 26l14-14M58 26l14-14" stroke="#160A03" stroke-width="8" stroke-linecap="round"/>`,
+ join:`<circle cx="60" cy="60" r="46" fill="#160A03"/><path d="M60 38v44M38 60h44" stroke="#FF6A00" stroke-width="11" stroke-linecap="round"/>`,
+};
+const F={
+ '01_thub-proof':()=>`<div class="f"><div class="pad" style="gap:44px">
+   <div class="tag"><i></i>Case study · Live</div>
+   <div style="display:flex;align-items:center;gap:30px"><div class="chip" style="width:190px;height:190px;padding:30px"><img src="${L}thub.png"></div><div class="sub" style="font-size:36px">T-Hub, Hyderabad</div></div>
+   <h1>We ran a creator campaign for <em>T-Hub</em>.</h1>
+   <div class="sub" style="color:var(--cream);font-size:46px;font-weight:700">India's largest startup incubator.</div>
+   <div class="stats"><div class="stat"><b>3</b><span>creators</span></div><div class="stat"><b>5</b><span>Instagram reels</span></div><div class="stat"><b>4</b><span>live now</span></div></div>
+   <div class="thumbs">${['hirelayer-reel.jpg','qwipo-thub-suchitra.jpg','swipe-suchitra.jpg','turbohire-reel.jpg'].map(s=>`<div style="background-image:url(${S}${s})"></div>`).join('')}</div>
+   </div>${FOOT}</div>`,
+ '02_logo-wall':()=>`<div class="f"><div class="pad" style="gap:44px">
+   <div class="tag"><i></i>Our work</div>
+   <h1 style="font-size:88px">Brands we've <em>worked with.</em></h1>
+   <div class="grid" style="gap:30px 30px">${BRANDS.slice(0,9).map(b=>brandCell(b,190)).join('')}</div>
+   <div style="display:flex;justify-content:center">${brandCell(BRANDS[9],190)}</div>
+   </div>${FOOT}</div>`,
+ '02b_logo-wall-4x5':()=>`<div class="f sq"><div style="position:absolute;inset:80px 70px;display:flex;flex-direction:column;gap:46px">
+   <h1 style="font-size:76px;text-align:center">Brands we've <em>worked with.</em></h1>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:34px 20px;justify-items:center">${BRANDS.map(b=>brandCell(b,160)).join('')}</div>
+   <div style="display:flex;justify-content:center;align-items:center;gap:18px;font-size:32px;font-weight:700;margin-top:auto"><img src="${A}icon-512.png" style="width:64px;height:64px;border-radius:16px">creatorchahiye.com</div>
+   </div><div class="grain"></div></div>`,
+ '03_creators-5000':()=>`<div class="f"><div class="pad" style="gap:46px">
+   <div class="tag"><i></i>For creators</div>
+   <div style="font-size:250px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--or)">5,000+</div>
+   <h2>creators. Nano to macro.<br>Metros to tier-2.</h2>
+   <div class="pills">${['Tech','Finance','Fashion','Lifestyle','Fitness','Food','Travel','Skincare','Parenting','Entrepreneurship','Regional'].map(p=>`<span>${p}</span>`).join('')}</div>
+   <div class="ticks"><div>No fee, no lock-in</div><div>Brand deals that fit your niche</div><div>Rates agreed in writing</div><div>Payments on time</div></div>
+   </div>${FOOT}</div>`,
+ '08_review-marg':()=>`<div class="f"><div class="pad" style="gap:40px">
+   <div class="tag"><i></i>Founder review</div>
+   <div style="display:flex;gap:34px;align-items:center"><div class="reel" style="width:300px;height:530px;flex:none"><img src="${S}marg-garv-testimonial.jpg"><div class="play" style="transform:scale(.7)"></div></div>
+   <div><div class="chip" style="width:150px;height:150px;background:#0E1F17;padding:20px;margin-bottom:26px"><img src="${L}marg.png"></div><div class="who"><div><b>Garv Singhal</b><span>Founder, Marg</span></div></div></div></div>
+   <div class="qm">“</div>
+   <div class="quote">The communication has been smooth, and the team has been supportive and professional throughout the process.</div>
+   <div class="sub" style="font-size:32px">Full video on creatorchahiye.com/testimonials</div>
+   </div>${FOOT}</div>`,
+ '09_review-mitube':()=>`<div class="f"><div class="pad" style="gap:44px">
+   <div class="tag"><i></i>Client review</div>
+   <div class="who"><div class="chip" style="width:170px;height:170px"><img src="${L}mitube.png"></div><div><b>Balaji J</b><span>Operations Head, MI TUBE<br>Vidai Nexus Pvt. Ltd.</span></div></div>
+   <div class="qm">“</div>
+   <div class="quote" style="font-size:52px">His willingness to understand our vision, respond promptly, and continuously look for ways to improve the campaign is <span class="o">genuinely appreciated.</span></div>
+   <div class="sub" style="font-size:32px">Creator outreach, onboarding and campaign execution for MI TUBE.</div>
+   </div>${FOOT}</div>`,
+ '10_cta-brand':()=>`<div class="f"><div class="pad" style="gap:50px;justify-content:center">
+   <div class="tag"><i></i>For brands</div>
+   <h1>Creators your customers <em>already follow.</em></h1>
+   <div class="sub">Shortlist within days. Everything in writing. Plain reporting.</div>
+   <div class="sticker">put link sticker here · creatorchahiye.com/join/brand</div>
+   </div>${FOOT}</div>`,
+ '11_cta-creator':()=>`<div class="f"><div class="pad" style="gap:50px;justify-content:center">
+   <div class="tag"><i></i>For creators</div>
+   <h1>Brand deals that <em>fit your niche.</em></h1>
+   <div class="sub">Free to join. No lock-in. Fair rates in writing. Paid on time.</div>
+   <div class="sticker">put link sticker here · creatorchahiye.com/join/creator</div>
+   </div>${FOOT}</div>`,
+ '12_process':()=>`<div class="f"><div class="pad" style="gap:40px">
+   <div class="tag"><i></i>How it works</div>
+   <h2 style="font-size:80px">How a campaign <em>runs.</em></h2>
+   <div class="steps">
+    <div class="step"><b>1</b><div><h3>Discovery call</h3><p>Free, 30 min. If it's not right yet, we say so.</p></div></div>
+    <div class="step"><b>2</b><div><h3>Creator shortlist</h3><p>Within days. Rates, engagement and past work.</p></div></div>
+    <div class="step"><b>3</b><div><h3>Campaign launch</h3><p>Briefs, agreements, approvals, one tracker.</p></div></div>
+    <div class="step"><b>4</b><div><h3>Report &amp; scale</h3><p>A plain report. Scale what worked.</p></div></div>
+   </div></div>${FOOT}</div>`,
+};
+for(const [k,[st,lg,br,cr,h,line]] of Object.entries(REELS)){
+ const n={hirelayer:'04',qwipo:'05',swipe:'06',turbohire:'07'}[k];
+ const wide=st.startsWith('turbohire');
+ F[`${n}_reel-${k}`]=()=>`<div class="f"><div class="pad" style="gap:36px">
+  <div class="tag"><i></i>T-Hub campaign · Live</div>
+  <div class="reel" style="width:100%;height:${wide?510:900}px">${`<img src="${S}${st}">`}<div class="live">NEW REEL</div><div class="play"></div></div>
+  <div class="who">${lg?`<div class="chip"><img src="${L}${lg}"></div>`:`<div class="chip txt" style="font-size:24px;border-radius:50%">TurboHire</div>`}<div><b>${br} × ${cr}</b><span>${h}</span></div></div>
+  <h2 style="font-size:58px">${line}</h2>
+  ${wide?`<div class="sub" style="font-size:34px">An AI hiring platform from the T-Hub startup ecosystem.</div>`:''}
+  </div>${FOOT}</div>`;
+}
+for(const k of Object.keys(ICON)){
+ const name={rocket:'t-hub',brief:'work',star:'reviews',creator:'creators',process:'process',series:'series',join:'join'}[k];
+ F['highlights/'+name]=()=>`<div class="f hl"><div class="ring"><svg viewBox="0 0 120 120">${ICON[k]}</svg></div><div class="grain"></div></div>`;
+}
+window.FRAMES=Object.keys(F);
+const id=new URLSearchParams(location.search).get('f')||FRAMES[0];
+document.getElementById('root').innerHTML=F[id]();
+</script></body></html>
