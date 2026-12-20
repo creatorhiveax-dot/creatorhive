@@ -8,4 +8,4 @@ The bible that tells Muse how to improve @creatorchahiye Reels and Stories: proo
 - `assets/`: upscaled client logos (the originals are small; swap in brand-supplied files when available), reel stills, our icon/logo, founder photo.
 - `CreatorChahiye-Reels-Stories-Bible.zip`: what to upload to Muse (PDF + BIBLE.md + stories + assets).
 
-Open item: the Silicon India detail (title, date, link) in section 1. Muse is told not to post about it until it is filled.
+Open item: SiliconIndia. So far there is only an 8 Dec 2026 outreach email saying CreatorChahiye was "shortlisted"; nothing is published. Muse is told not to post about it until the published link is added in section 1.

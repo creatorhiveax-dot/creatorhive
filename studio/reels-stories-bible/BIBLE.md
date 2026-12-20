@@ -30,11 +30,17 @@ Our website calls T-Hub **"India's largest startup incubator"**. Use that exact 
 
 **Counting brands:** the number is 10. Never round it up ("10+", "dozens"). The ready logo wall shows all 10 (TurboHire as a text chip, since we have no logo file).
 
-### Silicon India: CONFIRM BEFORE POSTING
-Karan to fill this in: what exactly (feature, interview, list or award), the issue or date, and the link.
-Until this box has a link, **do not post anything about Silicon India.** Once it's filled, use it as a "Featured in" badge on the proof story, the About highlight and the bio. The exact wording will come from the article headline.
+### SiliconIndia: NOT YET POSTABLE (status as of 20 Dec 2026)
+**What we have:** an email dated 8 Dec 2026 from Biswajit Poddar (Senior Marketing Manager, SiliconIndia). Its subject reads "SiliconIndia Shortlisted CreatorChahiye as a Top Startup in Influencer Marketing Agency". The body says their "research narrows" and asks for a 10-minute call or a written reply.
+**What we don't have:** a published list, article or issue. That means nothing public exists yet to point people to.
 
-> Silicon India: ______________________ (title) · ________ (date) · ______________________ (link)
+**Rules for Muse:**
+- **Do not post about SiliconIndia yet.** That covers stories, reels, bio, highlights and captions. A sales email's subject line is not a public recognition.
+- Once SiliconIndia **publishes** it, Karan adds the link here. Then use the **exact published title** (e.g. "Featured in SiliconIndia: …"), with the logo only if SiliconIndia allows it.
+- If the feature is a **paid/sponsored placement**, call it a "feature" or "profile", never an "award" or "ranking". Also don't say "India's top" on the strength of it.
+- When it's live, a "Press" highlight and one story (the screenshot plus the link sticker) are enough. Don't run it as a big campaign.
+
+> Published link: ______________________ · Title as published: ______________________ · Date: ________
 
 ---
 
@@ -273,7 +279,7 @@ Covers are ready in `stories/highlights/`: orange icon in a circle on near-black
 | 6 | **Series** | Ep. 5, 6, 8, Wild Creators teasers |
 | 7 | **Join** | Brand + creator link stickers |
 
-Add **Press** as the 8th highlight once the Silicon India detail is confirmed.
+Add **Press** as the 8th highlight once the SiliconIndia feature is published.
 
 ---
 
@@ -318,7 +324,7 @@ Rhythm after that: **3–4 reels a week, Stories every day.** Each week, review 
 ## 9 · Never do
 - Invent numbers (views, reach, sales, ROI), quotes, clients or awards.
 - Call T-Hub "India's No. 1" or call us "India's best/No. 1 agency".
-- Post Silicon India until the box in section 1 has a link.
+- Post about SiliconIndia until it is published and the link is in section 1.
 - Show an "in conversation" brand as work.
 - Use a creator's face or content without their OK; always credit the handle.
 - Show prices, emails, phone numbers or amounts from contracts in BTS. Blur them.
