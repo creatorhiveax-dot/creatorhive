@@ -3,3 +3,6 @@ src_frames/
 *.mp4
 *.wav
 __pycache__/
+cover.png
+cover_bg.jpg
+cover_photo.jpg
