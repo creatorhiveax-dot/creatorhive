@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TurboHire x Vivek Jaglan reel</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Baloo 2';src:url(fonts/baloo2-deva.woff2) format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+html,body{margin:0;background:#0A0605}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif;color:#FAF7F2}
+.abs{position:absolute}
+#bg{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(42px) brightness(.55) saturate(1.1)}
+#fg{position:absolute;left:24px;top:660px;width:1032px;height:580px;border-radius:30px;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.cap{font-weight:800;letter-spacing:-.02em;-webkit-text-stroke:10px #0A0605;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style></head><body><div id="s">
+ <img id="bg"><div class="abs" id="tint" style="inset:0"></div><img id="fg"><div class="abs" id="ui" style="inset:0"></div>
+</div>
+<script src="words.js"></script>
+<script>
+/* render(t, frameUrl): one frame of the branded vertical reel. frameUrl is the source video frame for time t (held after it ends). */
+const VID_END=30.42, END=33.0, ACC=/^(TurboHire|T-Hub,?|PwC,?|Urban|Company,?|Lenskart,?|Tata|Motors\.?|100|thousands|hired,?"?|enterprises\.?|startups,?|"hired,")$/i;
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), P=(t,a,b)=>C((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3), es=x=>(1-Math.cos(Math.PI*C(x)))/2;
+const eb=x=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// caption chunks: up to 4 words, break at punctuation or pauses
+const CH=(()=>{const out=[];let cur=[];WORDS.forEach((w,i)=>{cur.push(w);const nx=WORDS[i+1];
+  if(cur.length>=4||/[.,?!]"?$/.test(w[0])||!nx||nx[1]-w[2]>.35){out.push(cur);cur=[]}});return out})();
+function caption(t){
+  for(let i=0;i<CH.length;i++){const c=CH[i],t0=c[0][1]-.04,t1=Math.min(CH[i+1]?CH[i+1][0][1]-.04:c[c.length-1][2]+.5,c[c.length-1][2]+.6);
+    if(t>=t0&&t<t1){const k=P(t,t0,t0+.14);
+      return `<div class="abs" style="left:40px;right:40px;top:1352px;text-align:center;opacity:${eo(k).toFixed(3)};transform:translateY(${((1-eo(k))*10).toFixed(1)}px)">`+
+        c.map(w=>{const on=t>=w[1]-.03;return `<span class="cap" style="display:inline-block;margin:0 .13em;font-size:58px;color:${ACC.test(w[0])?'#FF8A2A':'#FAF7F2'};opacity:${on?1:.55}">${w[0].replace(/"/g,'”')}</span>`}).join('')+`</div>`}}
+  return ''}
+function logo(fs,top){return `<div class="abs" style="left:0;width:1080px;top:${top}px;text-align:center;white-space:nowrap;line-height:1"><span style="font-weight:800;font-size:${fs}px;letter-spacing:-.04em;color:#FAF7F2">Creator</span><span style="font-family:'Baloo 2';font-weight:800;font-size:${fs*1.08}px;color:#FF6A00;position:relative;top:${fs*.05}px;margin-left:${fs*.16}px">चाहिए?</span></div>`}
+async function render(t,url){
+  const bg=document.getElementById('bg'), fg=document.getElementById('fg');
+  if(bg.getAttribute('src')!==url){bg.src=url;fg.src=url;await Promise.all([bg.decode(),fg.decode()])}
+  const e=es(P(t,VID_END,VID_END+.6)), intro=eo(P(t,0,.5));
+  fg.style.opacity=(1-e).toFixed(3); fg.style.transform=`scale(${(1-.06*e).toFixed(4)})`;
+  document.getElementById('tint').style.background=`linear-gradient(180deg,rgba(10,6,5,.72) 0%,rgba(10,6,5,.35) 32%,rgba(10,6,5,.35) 62%,rgba(10,6,5,.82) 100%),rgba(10,6,5,${(.15+.45*e).toFixed(3)})`;
+  let h='';
+  const u=1-e;   // the in-video layer fades away for the end card
+  h+=`<div class="abs" style="left:540px;top:262px;transform:translateX(-50%);opacity:${(intro*u).toFixed(3)};display:flex;align-items:center;gap:12px;white-space:nowrap;background:rgba(10,6,5,.55);border:2px solid rgba(250,247,242,.3);border-radius:999px;padding:10px 26px 12px;font-weight:700;font-size:28px">
+    <span style="width:14px;height:14px;border-radius:50%;background:#FF6A00;display:inline-block"></span>T-Hub creator-led startup stories</div>`;
+  h+=`<div class="abs" style="left:40px;right:40px;top:350px;text-align:center;font-weight:800;font-size:74px;line-height:1.04;letter-spacing:-.035em;opacity:${(intro*u).toFixed(3)};transform:translateY(${((1-intro)*16).toFixed(1)}px);text-shadow:0 8px 30px rgba(0,0,0,.5)">How do big companies hire<br><span style="color:#FF8A2A">thousands</span> of people?</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;top:1262px;text-align:center;opacity:${u.toFixed(3)}"><span style="font-weight:800;font-size:38px;letter-spacing:-.02em">TurboHire <span style="color:#FF8A2A">×</span> Vivek Jaglan</span> <span style="font-weight:600;font-size:28px;color:#C9BEB4;margin-left:10px">@viveksreal</span></div>`;
+  if(u>0)h+=`<div class="abs" style="inset:0;opacity:${u.toFixed(3)}">${caption(t)}</div>`;
+  h+=`<div class="abs" style="left:0;width:1080px;top:1462px;text-align:center;font-weight:600;font-size:22px;letter-spacing:.12em;color:#A49A91;opacity:${u.toFixed(3)}">CAMPAIGN BY</div><div style="opacity:${u.toFixed(3)}">${logo(46,1490)}</div>`;
+  if(e>0){const a=P(t,VID_END+.25,VID_END+.85), b=P(t,VID_END+.7,VID_END+1.4), c=P(t,VID_END+1.0,VID_END+1.5);
+    h+=`<div class="abs" style="left:60px;right:60px;top:560px;text-align:center;font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-.035em;opacity:${eo(a).toFixed(3)};transform:translateY(${((1-eo(a))*18).toFixed(1)}px)">Want creator-led videos<br>like this for <span style="color:#FF8A2A">your startup?</span></div>`;
+    h+=`<div style="opacity:${es(b).toFixed(3)};transform:scale(${(.96+.04*eo(b)).toFixed(4)});transform-origin:50% 860px">${logo(104,820)}</div>`;
+    h+=`<div class="abs" style="left:0;width:1080px;top:960px;text-align:center;font-weight:400;font-size:38px;letter-spacing:.02em;color:#C9BEB4;opacity:${eo(c).toFixed(3)}">creatorchahiye.com</div>`;
+    h+=`<div class="abs" style="left:540px;top:${1040+(1-eo(c))*14}px;transform:translateX(-50%);opacity:${eo(c).toFixed(3)}"><div style="white-space:nowrap;background:#FF6A00;color:#0A0908;border-radius:999px;padding:20px 48px 24px;font-weight:800;font-size:42px;letter-spacing:-.02em">Send us a brief</div></div>`;}
+  document.getElementById('ui').innerHTML=h}
+window.render=render; window.END=END; window.VID_END=VID_END;
+</script></body></html>
