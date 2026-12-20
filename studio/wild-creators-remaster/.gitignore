@@ -4,3 +4,5 @@ end/
 *.mp4
 sound.wav
 __pycache__/
+thumbnail.png
+thumb_bg.jpg
