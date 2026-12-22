@@ -8,4 +8,4 @@
     python3 render.py thumb           # thumbnail.jpg
 
 Encode `fr_<variant>/%05d.jpg` at 30 fps with `sound.wav`, normalised to -14 LUFS. Captions and the DM reply are in `POST.md`.
-The offer on version A is a suggestion and needs the founder's approval before posting.
+Version A (with the offer) is the approved one to post; the founder approved the offer on 22 December 2026. Version B is a backup.

@@ -1,8 +1,8 @@
 # Santa Got Scammed: posting kit
 
-**A = offer wala, B = bina offer.** A tabhi post karna jab offer final ho.
+**Offer final hai: version A post karna hai** (Muse ki voice lagne ke baad). Version B sirf backup hai.
 
-## Caption (version A)
+## Caption
 Santa paid 10,000,000 followers.
 Santa got 0 letters. 🎅
 
@@ -15,27 +15,25 @@ Send this to someone who once paid for bots. 👀
 
 #influencermarketing #christmas2026 #d2cindia #marketingindia #animation
 
-## Caption (version B)
-Santa paid 10,000,000 followers.
-Santa got 0 letters. 🎅
-
-Real audience > big number. Always.
-
-Need creators with a real audience? Comment SANTA.
-Send this to someone who once paid for bots. 👀
-
-#influencermarketing #christmas2026 #d2cindia #marketingindia #animation
-
 ## Pinned comment
 Be honest: 10M bots or 4,812 Nani fans? 👇
 
 ## DM reply jab koi "SANTA" comment kare
 Hey! 🎅 Thanks for commenting.
-3 quick things and we'll start your list:
+The first 12 brands get their creator shortlisting fee waived (₹0), till 5 January.
+To start your list, tell me:
 1. Brand + product?
 2. City / audience?
 3. Rough budget and launch date?
-(Version A: You're number __ of 12, so the shortlisting fee is ₹0. Creator fees and campaign management are separate, plus GST. Valid on campaigns confirmed by 5 January.)
+
+## Offer ki terms (koi puche to yeh bhejo)
+- Creator shortlisting fee ₹0 for the first 12 brands.
+- To claim it, confirm your campaign by 5 January 2027.
+- Creator fees and campaign management are charged separately, plus GST.
+- One per brand.
+
+## Jab 12 brands ho jaayein
+Pinned comment badal do: "All 12 Christmas slots are gone 🎅 Comment SANTA and we'll still help you find real creators."
 
 ## Story sequence (reel ke turant baad)
 1. Reel share + text: "Santa filed a police complaint."
