@@ -1,6 +1,6 @@
 # Santa Got Scammed: posting kit
 
-**Offer final hai: version A post karna hai** (Muse ki voice lagne ke baad). Version B sirf backup hai.
+**Offer final hai: `santa-FINAL-with-voice.mp4` post karna hai**. Version B sirf backup hai.
 
 ## Caption
 Santa paid 10,000,000 followers.

@@ -4,3 +4,5 @@ stills/
 sound.wav
 cues.json
 __pycache__/
+final_mix.wav
+mix_filter.txt

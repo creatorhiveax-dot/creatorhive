@@ -9,3 +9,5 @@
 
 Encode `fr_<variant>/%05d.jpg` at 30 fps with `sound.wav`, normalised to -14 LUFS. Captions and the DM reply are in `POST.md`.
 Version A (with the offer) is the approved one to post; the founder approved the offer on 22 December 2026. Version B is a backup.
+
+Voices: `audio/santa_voices_stem.mp3` (made by the founder in Muse from `VOICE_SCRIPT.md`). `python3 mix_voice.py` puts it over `sound.wav` as `final_mix.wav` and writes the loudness filter to `mix_filter.txt`; mux both onto version A for the final video.
