@@ -1,0 +1,7 @@
+fr/
+fr_low/
+stills/
+subs/
+*.mp4
+sound.wav
+__pycache__/
