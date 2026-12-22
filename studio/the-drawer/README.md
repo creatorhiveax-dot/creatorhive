@@ -5,6 +5,8 @@
     python3 tex.py                                        # printed labels and signs
     RX=720 SPP=6 bl/bin/python scene.py phone             # picture on the phone's screen
     RX=720 SPP=6 bl/bin/python scene.py anim 0 582        # poses -> fr/ (resumable; split the range to run in parallel)
-    python3 sound.py && python3 edit.py subs && python3 edit.py the-drawer.mp4
+    python3 sound.py
+    LANG_=hi python3 edit.py subs && LANG_=hi python3 edit.py the-drawer-hinglish.mp4     # LANG_=en for English
+    python3 cover.py; python3 voice_script.py
 
 `cues.py` is the timeline shared by picture, sound and subtitles. Rendered at 720x1280 and enlarged to 1080x1920 in `edit.py`. Voices are not included; see `VOICE_SCRIPT.md`.

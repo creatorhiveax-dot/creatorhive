@@ -35,10 +35,11 @@ def pose(k):
     for i, (s, e, *_) in enumerate(CAP):
         if s <= t < min(e, CAP[i + 1][0] if i + 1 < len(CAP) else 99): c = Image.open(os.path.join(H, SUB, f'{i:02d}.png')); im.paste(c, (0, 0), c)
     return im.tobytes()
+COMP = 'acompressor=threshold=-32dB:ratio=2.2:attack=15:release=350'      # brings the quiet scenes up to phone-speaker level
 def main(out):
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(H, 'sound.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; gain = -13.6 - float(m.rsplit('I:', 1)[1].split()[0])
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960' if SMALL else '1080x1920', '-r', str(FPS), '-i', '-', '-i', os.path.join(H, 'sound.wav'), '-vf', 'fps=24,scale=out_color_matrix=bt709:out_range=tv', '-af', f'volume={gain}dB,aresample=192000,alimiter=limit=0.8:attack=4:release=60:level=0,aresample=48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
-    with ProcessPoolExecutor(3) as ex:
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(H, 'sound.wav'), '-af', COMP + ',ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; gain = -13.8 - float(m.rsplit('I:', 1)[1].split()[0])
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960' if SMALL else '1080x1920', '-r', str(FPS), '-i', '-', '-i', os.path.join(H, 'sound.wav'), '-vf', 'fps=24,scale=out_color_matrix=bt709:out_range=tv', '-af', f'{COMP},volume={gain}dB,aresample=192000,alimiter=limit=0.8:attack=4:release=60:level=0,aresample=48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
+    with ProcessPoolExecutor(int(os.environ.get('WORKERS', 3))) as ex:
         for b in ex.map(pose, range(N), chunksize=6): p.stdin.write(b)
     p.stdin.close(); p.wait()
 if __name__ == '__main__': subs() if sys.argv[1] == 'subs' else main(sys.argv[1])
