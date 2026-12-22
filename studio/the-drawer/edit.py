@@ -13,8 +13,8 @@ def subs():
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920}); f = os.path.join(H, '_s.html')
         for i, (a, z, x) in enumerate(CAP):
-            tape = i == 0; css = 'top:1290px' if not tape else 'top:1240px'
-            inner = f'<span style="display:inline-block;background:#F2E6C9;color:#241A12;padding:16px 34px 20px;font-weight:700;font-size:58px;transform:rotate(-1.6deg);box-shadow:0 10px 22px rgba(0,0,0,.35);clip-path:polygon(0 4%,1.2% 14%,.2% 28%,1.3% 42%,.1% 57%,1.2% 72%,.2% 86%,.8% 100%,99.2% 98%,100% 84%,98.8% 70%,99.9% 55%,98.9% 40%,100% 26%,98.8% 12%,99.6% 0)">{x}</span>' if tape else f'<span style="font-weight:700;font-size:66px;line-height:1.16;letter-spacing:-.015em;color:#fff;-webkit-text-stroke:11px rgba(24,15,10,.92);paint-order:stroke fill">{x}</span>'
+            tape = i == 0; sh = [n for n, q in SHOTS if q <= a + .01][-1]; css = 'top:%dpx;white-space:nowrap' % (1270 if tape else {'room': 925, 'bar1': 1530, 'bar2': 1530, 'last': 1500}.get(sh, 1470))   # clear of faces, labels and the app's own buttons
+            inner = f'<span style="display:inline-block;background:#F2E6C9;color:#241A12;padding:16px 34px 20px;font-weight:700;font-size:52px;transform:rotate(-1.6deg);box-shadow:0 10px 22px rgba(0,0,0,.35);clip-path:polygon(0 4%,1.2% 14%,.2% 28%,1.3% 42%,.1% 57%,1.2% 72%,.2% 86%,.8% 100%,99.2% 98%,100% 84%,98.8% 70%,99.9% 55%,98.9% 40%,100% 26%,98.8% 12%,99.6% 0)">{x}</span>' if tape else f'<span style="font-weight:700;font-size:66px;line-height:1.16;letter-spacing:-.015em;color:#fff;-webkit-text-stroke:11px rgba(24,15,10,.92);paint-order:stroke fill">{x}</span>'
             open(f, 'w').write(f'<meta charset=utf-8><style>@font-face{{font-family:Outfit;src:url(fonts/outfit-latin.woff2);font-weight:100 900}}*{{margin:0}}body{{font-family:Outfit}}</style><div style="position:absolute;left:100px;width:880px;{css};text-align:center">{inner}</div>'); pg.goto('file://' + f); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(120); pg.screenshot(path=os.path.join(H, 'subs', f'{i:02d}.png'), omit_background=True)
         os.remove(f); b.close()
 VIG = None
@@ -30,7 +30,7 @@ def pose(k):
         if s <= t < min(e, CAP[i + 1][0] if i + 1 < len(CAP) else 99): c = Image.open(os.path.join(H, 'subs', f'{i:02d}.png')); im.paste(c, (0, 0), c)
     return im.tobytes()
 def main(out):
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(H, 'sound.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; gain = -14.5 - float(m.rsplit('I:', 1)[1].split()[0])
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(H, 'sound.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; gain = -13.6 - float(m.rsplit('I:', 1)[1].split()[0])
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', os.path.join(H, 'sound.wav'), '-vf', 'fps=24,scale=out_color_matrix=bt709:out_range=tv', '-af', f'volume={gain}dB,aresample=192000,alimiter=limit=0.8:attack=4:release=60:level=0,aresample=48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(3) as ex:
         for b in ex.map(pose, range(N), chunksize=6): p.stdin.write(b)
