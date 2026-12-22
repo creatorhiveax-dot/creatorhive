@@ -1,0 +1,6 @@
+fr_*/
+stills/
+*.mp4
+sound.wav
+cues.json
+__pycache__/
