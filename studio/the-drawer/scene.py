@@ -406,7 +406,7 @@ def frame(t):
     if sh not in ('box', 'room', 'card'):
         for o in DRAWERSET: o.hide_render = False
     KEY.location = (.5, -2.6, 2.4) if sh.startswith('bar') else (1.9, -2.6, 2.5)
-DRAWERSET = [LID, SUN, RIM, FILL, KEY, fl] + [o for o in COL['drawer'].objects if o.name.split('.')[0] in ('wl', 'wr', 'wb') or o.name == 'wf']
+DRAWERSET = [LID, SUN, RIM, FILL, KEY, fl] + [o for o in COL['drawer'].objects if o.name.split('.')[0] in ('wl', 'wr', 'wb', 'stp', 'stp2') or o.name == 'wf']
 import time
 def phone_view(path):
     frame(42.5); PHO = [o for o in PH.children_recursive]; [setattr(o, 'hide_render', True) for o in PHO]; shoot((-.5, -2.6, 1.0), (.36, 0, .95), 30, 5); S.render.resolution_x, S.render.resolution_y = 450, 900; S.render.filepath = path; bpy.ops.render.render(write_still=True)
