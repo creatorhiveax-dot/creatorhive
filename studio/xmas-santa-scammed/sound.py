@@ -1,8 +1,9 @@
 """Soundtrack for "Santa Got Scammed" -> sound.wav (48 kHz stereo). Everything is synthesised here, so there is nothing to license:
 - music: "Shchedryk" (Leontovych, 1916) and "Jingle Bells" (Pierpont, 1857), both public domain, in our own arrangement
 - voices: each character "speaks" in formant-synthesised babble that follows the caption text
-Timing comes from cues.json (python3 render.py cues)."""
-import json, os, re, wave, numpy as np
+Timing comes from cues.json (python3 render.py cues).
+Default output has NO voices (music + effects, slightly lower under the dialogue so a voice-over fits). `--babble` adds the babble voices."""
+import json, os, re, sys, wave, numpy as np
 from scipy import signal
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 CU = json.load(open(os.path.join(HERE, 'cues.json'))); T0 = CU['T0']; END = CU['END']; LINES = CU['LINES']; DUR = dict(CU['DUR'])
@@ -97,9 +98,11 @@ def speak(l):
             f = f0 * c; end = f * (1.22 if q and w is l['words'][-1] and i == n - 1 else .9)
             x = syllable(f, end, ds * .96, a, b, sc, tr); put(vox, x, ts, g * (1.15 if w.get('em') else 1), pan, .1)
             if i == 0 and cons in 'stcfkhptw' or i: put(vox, fade(filt(noise(.045), 'band', [2200 * sc, 7500] if cons in 'stcz' else [900, 3200]) * np.exp(-tt(.045) * 40) * .1, .003, .01), ts - .02 if ts > .02 else ts, g, pan)
+wet0 = wet.copy()
 for l in LINES: speak(l)
 # sobbing sniff before "Claus", gulp of air before HO HO HO
 for t in (T0['claus'] + .08, T0['xmas'] + .1): put(vox, fade(filt(noise(.24), 'band', [900, 3600]) * np.sin(np.pi * tt(.24) / .24) * .16, .02, .05), t, 1., -.1, .15)
+vwet = wet - wet0
 
 # ---------- music: Shchedryk ostinato in A minor (3/4) ----------
 BAR = 60 / 171 * 3; MOT = [(0, 72), (1, 71), (1.5, 72), (2, 69)]; BASS = [57, 55, 53, 52]
@@ -205,7 +208,9 @@ E0 = T0['end']; put(sfx, boom(.9, 55), E0, .8, 0, .3); put(sfx, thud(180, 80, .1
 # ---------- mix ----------
 pk = np.sqrt((vox[np.abs(vox).sum(1) > .001] ** 2).mean()); vox *= .135 / pk; vox = np.tanh(vox * 2.2) / 2.2 * 1.05
 env = np.clip(np.convolve((np.abs(vox).max(1) > .012).astype(float), np.ones(int(.16 * SR)) / int(.16 * SR), 'same') * 2.5, 0, 1)
-music *= (1 - .5 * env)[:, None]; sfx *= (1 - .22 * env)[:, None]
+BAB = '--babble' in sys.argv; duck = .5 if BAB else .28
+music *= (1 - duck * env)[:, None]; sfx *= (1 - .22 * env)[:, None]
+if not BAB: vox[:] = 0; wet -= vwet   # drop the voices and their reverb
 it = tt(1.6); ir = np.stack([filt(rng.standard_normal(len(it)), 'low', 5200) * np.exp(-it / .34) for _ in range(2)], 1); ir[:int(.012 * SR)] = 0
 rev = np.stack([signal.fftconvolve(wet[:, c], ir[:, c])[:N] for c in range(2)], 1) * .026
 mix = music * .78 + sfx * .62 + vox * 1.25 + rev; mix = np.stack([filt(mix[:, c], 'high', 30) for c in range(2)], 1)
