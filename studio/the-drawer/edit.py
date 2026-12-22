@@ -12,7 +12,7 @@ def subs():
     os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers'); from playwright.sync_api import sync_playwright
     os.makedirs(os.path.join(H, SUB), exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920}); f = os.path.join(H, '_s.html')
+        b = p.chromium.launch(args=['--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920}); f = os.path.join(H, f'_s_{LANG}.html')
         for i, (a, z, x, tape) in enumerate(CAP):
             sh = [n for n, q in SHOTS if q <= a + .01][-1]; css = 'top:%dpx;white-space:nowrap' % {'drop': 1290 if tape else 1470, 'room': 925, 'bar1': 1530, 'bar2': 1530, 'last': 1500, 'box': 850 if tape else 1500}.get(sh, 1470)   # clear of faces, labels and the app's own buttons
             inner = f'<span style="display:inline-block;background:#F2E6C9;color:#241A12;padding:16px 34px 20px;font-weight:700;font-size:{min(60, 1860 / len(x)):.0f}px;transform:rotate(-1.6deg);box-shadow:0 10px 22px rgba(0,0,0,.35);clip-path:polygon(0 4%,1.2% 14%,.2% 28%,1.3% 42%,.1% 57%,1.2% 72%,.2% 86%,.8% 100%,99.2% 98%,100% 84%,98.8% 70%,99.9% 55%,98.9% 40%,100% 26%,98.8% 12%,99.6% 0)">{x}</span>' if tape else f'<span style="font-weight:700;font-size:{min(68, 1960 / len(x)):.0f}px;line-height:1.16;letter-spacing:-.015em;color:#fff;-webkit-text-stroke:11px rgba(24,15,10,.92);paint-order:stroke fill">{x}</span>'
