@@ -1,6 +1,6 @@
 # Guldasta
 
-A bouquet studio: people build a bouquet from 3D flowers, buy it, keep it, gift it by code, and return it for tokens to spend on another. It is separate from the creatorchahiye.com pages in this repository.
+A bouquet studio: people build a bouquet from 3D flowers, buy it, keep it, gift it by code, and return it for tokens to spend on another.
 
 ## Run
 
