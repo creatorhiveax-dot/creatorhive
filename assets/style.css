@@ -1126,3 +1126,10 @@ body[data-page="home"] .hero,.phead{background:none}
 .reel-wide .reel-v video{object-fit:contain}
 .art .reels .reel.reel-wide{grid-template-columns:1fr}
 @media(max-width:900px){.reels .reel.reel-wide,.reel.reel-wide{grid-template-columns:1fr}.reel-wide .reel-v{max-width:none}}
+
+/* founder line under the hero trust points */
+.hero-founder{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--dim)}
+.hero-founder img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line2)}
+.hero-founder b{color:var(--ink);font-weight:600}
+.hero-founder:hover b{color:var(--o2)}
+body[data-page="home"] .hero-founder{grid-column:1}
