@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guldasta bouquet studio</title>
+<meta name="claude:search" content="A bouquet maker with realistic 3D flowers. People choose each flower, colour, wrapping material and ribbon, see the price change, buy the bouquet, keep it in a collection, gift it with a code, or return it for tokens to spend on another. Deep green stage with a white tool panel. Also called a virtual florist or flower gifting shop.">
+<meta name="backend" content="demo">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#create">Guldasta <span lang="hi">गुलदस्ता</span></a>
+  <nav aria-label="Main">
+    <a href="#create">Create</a><a href="#collection">Collection</a><a href="#gifts">Gifts</a><a href="#wallet">Wallet</a>
+  </nav>
+  <button id="who" class="who" type="button">Sign in</button>
+</header>
+<p id="demo-note" class="note" hidden>Demo: nothing is charged, and your bouquets are saved only in this browser.</p>
+
+<main>
+  <section id="view-create" class="create">
+    <div class="stage" id="stage">
+      <canvas id="scene" tabindex="0" role="img" aria-label="Your bouquet in 3D. Drag, or use the arrow keys, to turn it."></canvas>
+      <p id="stage-msg" class="stage-msg">Arranging the flowers…</p>
+      <div class="tools">
+        <button type="button" data-act="turn" data-v="-1" aria-label="Turn left">↺</button>
+        <button type="button" data-act="turn" data-v="1" aria-label="Turn right">↻</button>
+        <button type="button" data-act="zoom" data-v="1" aria-label="Zoom in">+</button>
+        <button type="button" data-act="zoom" data-v="-1" aria-label="Zoom out">−</button>
+        <button type="button" data-act="shuffle">Rearrange</button>
+        <button type="button" data-act="undo" id="undo">Undo</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h1>Make a bouquet, flower by flower</h1>
+      <h2>Start from</h2>
+      <div class="chips" id="presets"></div>
+      <h2>Flowers</h2>
+      <div class="flowers" id="flowers"></div>
+      <div id="picker" class="picker"></div>
+      <h2>In your bouquet <small id="count"></small></h2>
+      <ul id="lines" class="lines"></ul>
+      <h2>Wrap</h2>
+      <div id="wrap"></div>
+      <h2>Ribbon</h2>
+      <div id="ribbon"></div>
+      <div class="buy"><p><b id="total"></b><span id="split"></span></p><button type="button" class="main" data-act="checkout">Buy bouquet</button></div>
+    </div>
+  </section>
+  <section id="view-collection" class="page" hidden></section>
+  <section id="view-gifts" class="page" hidden></section>
+  <section id="view-wallet" class="page" hidden></section>
+  <section id="view-open" class="page" hidden></section>
+</main>
+
+<footer>
+  <div><h3>Keep it</h3><p>Every bouquet you buy stays in your collection, exactly as you made it.</p></div>
+  <div><h3>Give it</h3><p>Send a code to anyone. When they open it, the bouquet moves to their collection, and they can pass it on.</p></div>
+  <div><h3>Return it</h3><p>Hand a bouquet back for tokens equal to its price. One token buys ₹1 of flowers. Tokens cannot be turned into cash.</p></div>
+</footer>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
