@@ -1140,3 +1140,12 @@ body[data-page="home"] .hero-founder{grid-column:1}
 .btn:active,.btn-o:active,.btn-l:active{transform:scale(.97);transition-duration:.08s}
 a.lchip:active,a.tile:active,a.gcard:active,.hero-live:active{transform:scale(.985);transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){.btn:active,a.lchip:active,a.tile:active,a.gcard:active,.hero-live:active{transform:none}}
+
+/* home: real campaign reels instead of a stock photo */
+.wstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 40px}
+.wstrip a{display:block}
+.wstrip img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;display:block;border-radius:var(--r);border:1px solid var(--line);background:var(--bg2);transition:border-color .25s}
+.wstrip a:hover img{border-color:var(--o)}
+.wstrip span{display:block;margin-top:12px;font-size:var(--t14);line-height:1.4;color:var(--dim)}
+.wstrip b{display:block;font-size:var(--t16);font-weight:600;color:var(--ink)}
+@media(max-width:800px){.wstrip{grid-template-columns:1fr 1fr;gap:20px 12px;margin:24px 0 32px}}
