@@ -760,8 +760,10 @@ footer a[href^="mailto:"]{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
   .rv{transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 }
-body[data-page="home"] .hero{background:radial-gradient(1000px 560px at 0 -6%,rgba(255,106,0,.22),transparent 68%)}
-.phead{background:radial-gradient(900px 440px at 0 -10%,rgba(255,106,0,.16),transparent 68%)}
+/* the glow sits on the page itself so it runs behind the menu without a hard edge */
+body[data-page="home"] .hero,.phead{background:none}
+body{background:radial-gradient(900px 520px at 0 0,rgba(255,106,0,.17),transparent 68%) no-repeat var(--bg)}
+body[data-page="home"]{background:radial-gradient(1000px 640px at 0 0,rgba(255,106,0,.23),transparent 68%) no-repeat var(--bg)}
 
 /* homepage: brands in conversation, shown as logo chips under the client row */
 .talks-row{flex-basis:100%;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-top:16px;border-top:1px dashed var(--line)}
@@ -1010,7 +1012,7 @@ body[data-page="home"] .kicker{letter-spacing:.01em}
 :root{--r:14px}
 body::before{display:none}
 
-/* glows and blobs off */
+/* blobs off; the soft top glow on body stays */
 .hero::before,.phead::before,.graf,.hero .graf,.phead .graf,.cta::before,
 body[data-page="home"] .hero::before,body[data-page="home"] .hero .graf{display:none!important}
 
@@ -1075,7 +1077,6 @@ body[data-page="home"] .tq p{font-size:var(--t18);line-height:1.6}
 /* motion: shorter, smaller */
 .rv{transition-duration:.5s!important}
 .brand:hover img{transform:none}
-body[data-page="home"] .hero,.phead{background:none}
 .tq::before{display:none}
 :root{--r:10px}
 @media(min-width:901px){
